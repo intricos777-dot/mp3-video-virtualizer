@@ -107,7 +107,7 @@ def build_video(segments: List[Segment], image_paths: List[str], audio_path: str
     res = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
     return res.returncode == 0
 
-def create_desktop_link(script_path: str) -> None:
+def create_desktop_link(script_path: str, theme: str = "biosynthetic") -> None:
     """Create a desktop launcher for the virtualizer."""
     desktop = Path.home() / "Desktop"
     desktop.mkdir(parents=True, exist_ok=True)
@@ -117,14 +117,37 @@ def create_desktop_link(script_path: str) -> None:
 Type=Application
 Name=MP3 Video Virtualizer
 Comment=Create AI-generated videos from MP3s
-Exec={sys.executable} {script_path} --gui
+Exec={sys.executable} {script_path} --theme {theme}
 Icon=applications-multimedia
 Terminal=false
 Categories=AudioVideo;"""
     )
     launcher.chmod(0o755)
 
-def run(audio_path: str, output: str, model: Optional[str] = None) -> int:
+def lia_prompt(audio_stem: str, index: int, total: int, theme: str = "biosynthetic") -> str:
+    try:
+        sys.path.insert(0, '/home/sin/Projects/metals-alloy-engineering')
+        import importlib.util
+        spec = importlib.util.spec_from_file_location(
+            "bio_augmentation_patterns",
+            '/home/sin/Projects/metals-alloy-engineering/bio_augmentation_patterns.py'
+        )
+        bap = importlib.util.module_from_spec(spec)
+        sys.modules["bio_augmentation_patterns"] = bap
+        spec.loader.exec_module(bap)
+        patterns = bap.list_patterns()
+        pattern = patterns[index % len(patterns)]
+        p = bap.get_pattern(pattern)
+        return (
+            f"{theme} scene {index + 1}/{total}: {audio_stem}. "
+            f"{p.name}, {p.structure_type.replace('_',' ')}, "
+            f"{', '.join(p.material_analogs[:2])}. "
+            f"Seamless biological and nonorganic fusion."
+        )
+    except Exception:
+        return f"{theme} scene {index + 1}/{total}: {audio_stem}"
+
+def run(audio_path: str, output: str, model: Optional[str] = None, theme: str = "biosynthetic") -> int:
     audio = Path(audio_path)
     if not audio.exists():
         print("Audio not found:", audio)
@@ -135,13 +158,12 @@ def run(audio_path: str, output: str, model: Optional[str] = None) -> int:
     tmpdir = Path(tempfile.mkdtemp(prefix="mp3viz_"))
     image_paths: List[str] = []
     for i, seg in enumerate(segments, 1):
-        prompt = f"{audio.stem} scene {i}: {seg.text}"
+        prompt = lia_prompt(audio.stem, i - 1, len(segments), theme=theme)
         out_img = str(tmpdir / f"frame_{i:03d}.png")
-        print(f"Generating image {i}/{len(segments)}: {prompt[:60]}")
+        print(f"Generating image {i}/{len(segments)}: {prompt[:80]}")
         ok = generate_image(prompt, out_img)
         if not ok:
-            # create fallback image
-            from PIL import Image, ImageDraw
+            from PIL import Image
             Image.new("RGB", (1280, 720), (10, 10, 20)).save(out_img)
         image_paths.append(out_img)
 
