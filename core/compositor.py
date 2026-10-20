@@ -1,3 +1,4 @@
+# Watermark: Living_Sin (intricos777-dot) + AI agents (Hermes, Lia, opencode) - collaborative work
 """Image/GIF downloader + overlay compositor via ffmpeg.
 
 Builds a layered ffmpeg command:

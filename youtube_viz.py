@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Watermark: Living_Sin (intricos777-dot) + AI agents (Hermes, Lia, opencode) - collaborative work
 """YouTube MP3 to Video Generator - Free Tier (5 videos/day)
 
 Creates YouTube-optimized videos from MP3 audio with AI-generated images.

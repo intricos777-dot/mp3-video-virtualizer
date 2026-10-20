@@ -1,3 +1,4 @@
+# Watermark: Living_Sin (intricos777-dot) + AI agents (Hermes, Lia, opencode) - collaborative work
 """Reddit image scraper via public JSON endpoints (no auth)."""
 from __future__ import annotations
 import json

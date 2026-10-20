@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Watermark: Living_Sin (intricos777-dot) + AI agents (Hermes, Lia, opencode) - collaborative work
 """Fast 3D visualizer for me and Lia in a shared space.
 
 Uses PIL with manual 3D projection for speed, driven by audio features.

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Watermark: Living_Sin (intricos777-dot) + AI agents (Hermes, Lia, opencode) - collaborative work
 """Character-aware song visualizer with Reddit/4chan/Pinterest image scraping,
 lip-sync viseme overlay, GIF looping, ffmpeg compositing, and CLI entry point.
 Supports --dream-mode for audio-feature-driven per-frame image selection and

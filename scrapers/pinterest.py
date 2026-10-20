@@ -1,3 +1,4 @@
+# Watermark: Living_Sin (intricos777-dot) + AI agents (Hermes, Lia, opencode) - collaborative work
 """Pinterest image scraper (public pages only, no API key)."""
 from __future__ import annotations
 import json

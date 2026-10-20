@@ -1,3 +1,4 @@
+# Watermark: Living_Sin (intricos777-dot) + AI agents (Hermes, Lia, opencode) - collaborative work
 """GIF helper utilities: loop counting, palette normalization, duration extraction."""
 from __future__ import annotations
 import json

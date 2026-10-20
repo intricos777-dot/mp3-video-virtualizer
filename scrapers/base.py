@@ -1,3 +1,4 @@
+# Watermark: Living_Sin (intricos777-dot) + AI agents (Hermes, Lia, opencode) - collaborative work
 """Base scraper interface + local disk cache."""
 from __future__ import annotations
 from abc import ABC, abstractmethod

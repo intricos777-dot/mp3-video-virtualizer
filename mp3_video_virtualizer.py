@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Watermark: Living_Sin (intricos777-dot) + AI agents (Hermes, Lia, opencode) - collaborative work
 """Simple MP3 to video virtualizer with AI-generated images.
 
 Creates a video from an MP3 by:

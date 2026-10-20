@@ -1,3 +1,4 @@
+<!-- Watermark: Living_Sin (intricos777-dot) + AI agents (Hermes, Lia, opencode) - collaborative work -->
 # MP3 Video Virtualizer
 
 Create simple MP4 videos synced to an MP3, with AI-generated images.

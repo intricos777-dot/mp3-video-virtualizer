@@ -1,3 +1,4 @@
+# Watermark: Living_Sin (intricos777-dot) + AI agents (Hermes, Lia, opencode) - collaborative work
 """Song structure and timing-track schema for character/video sync."""
 from __future__ import annotations
 from dataclasses import dataclass, field

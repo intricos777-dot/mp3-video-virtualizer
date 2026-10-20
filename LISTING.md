@@ -1,3 +1,4 @@
+<!-- Watermark: Living_Sin (intricos777-dot) + AI agents (Hermes, Lia, opencode) - collaborative work -->
 ## Description
 
 **MP3 Video Virtualizer** is an automated tool that transforms any MP3 audio file into a professional video by pairing it with AI-generated images. It's perfect for creating engaging video content across all major social media platforms.
