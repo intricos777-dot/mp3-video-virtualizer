@@ -127,11 +127,11 @@ Categories=AudioVideo;"""
 
 def lia_prompt(audio_stem: str, index: int, total: int, theme: str = "biosynthetic") -> str:
     try:
-        sys.path.insert(0, '/home/sin/Projects/metals-alloy-engineering')
+        sys.path.insert(0, '/home/livings/Projects/metals-alloy-engineering')
         import importlib.util
         spec = importlib.util.spec_from_file_location(
             "bio_augmentation_patterns",
-            '/home/sin/Projects/metals-alloy-engineering/bio_augmentation_patterns.py'
+            '/home/livings/Projects/metals-alloy-engineering/bio_augmentation_patterns.py'
         )
         bap = importlib.util.module_from_spec(spec)
         sys.modules["bio_augmentation_patterns"] = bap
